@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crozza filming test</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#080F17">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..100,400..800;1,62..100,800&display=swap">
+<link rel="stylesheet" href="film.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="brand">CROZZA</p>
+    <h1>Filming test</h1>
+    <p>This checks that your phone can film a challenge in one take and upload it, even when the signal drops.</p>
+    <p class="warn"><b>Adults only.</b> Don't film children, or anyone who hasn't agreed. The test records no sound.</p>
+  </header>
+
+  <section id="saved" class="card" hidden aria-labelledby="h-saved">
+    <h2 id="h-saved">You have an unsent clip</h2>
+    <p id="saved-line"></p>
+    <div class="row"><button type="button" class="btn" id="saved-open">Open the clip</button>
+      <button type="button" class="btn line" id="saved-drop">Delete it</button></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-film">
+    <h2 id="h-film"><span class="n">1</span> Film</h2>
+    <p id="film-help">Prop the phone up, or ask someone to hold it. Film for as long as you can, up to 3 minutes.</p>
+    <div class="cam" id="cam" hidden>
+      <video id="live" playsinline muted autoplay></video>
+      <p class="clock" id="clock" hidden><i aria-hidden="true"></i><span id="clock-t">0:00</span></p>
+    </div>
+    <p class="msg" id="film-msg" role="status"></p>
+    <button type="button" class="btn" id="cam-on">Turn on the camera</button>
+    <button type="button" class="btn rec" id="rec" hidden>Start filming</button>
+  </section>
+
+  <section class="card" id="s-watch" hidden aria-labelledby="h-watch">
+    <h2 id="h-watch"><span class="n">2</span> Watch it back</h2>
+    <p id="take-line"></p>
+    <video id="play" controls playsinline></video>
+    <fieldset><legend>Did it play properly from start to end?</legend>
+      <label><input type="radio" name="played" value="Yes"> Yes</label>
+      <label><input type="radio" name="played" value="No"> No</label></fieldset>
+    <button type="button" class="btn line" id="again">Film it again</button>
+  </section>
+
+  <section class="card" id="s-send" hidden aria-labelledby="h-send">
+    <h2 id="h-send"><span class="n">3</span> Upload</h2>
+    <div id="send-on">
+      <p>Start the upload. Partway through, turn on flight mode for 30 seconds, then turn it off. The upload should carry on by itself.</p>
+      <label class="field" for="code">Test code<input id="code" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24"></label>
+      <button type="button" class="btn" id="send">Upload the clip</button>
+      <div id="bar-wrap" hidden><progress id="bar" max="100" value="0" aria-label="Upload progress"></progress></div>
+      <p class="msg" id="send-msg" role="status"></p>
+    </div>
+    <p id="send-off" hidden>Uploading isn't connected yet. You can still send the filming result below.</p>
+  </section>
+
+  <section class="card" id="s-result" hidden aria-labelledby="h-result">
+    <h2 id="h-result"><span class="n">4</span> Send the result</h2>
+    <label class="field" for="phone">Which phone is this?<input id="phone" placeholder="iPhone 11" autocomplete="off" maxlength="60"></label>
+    <dl id="facts"></dl>
+    <button type="button" class="btn" id="share">Share the result</button>
+    <p class="msg" id="share-msg" role="status"></p>
+    <button type="button" class="btn line" id="drop">Delete the clip from this phone</button>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="tus.min.js"></script>
+<script src="film.js"></script>
+</body>
+</html>
