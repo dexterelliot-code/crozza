@@ -311,7 +311,7 @@ html[data-ground="sky"] { --ground-bg: #0e131c; --ground-surface: #171e2b; --gro
   .fb-key .device { --m: 18px;
     --ph-w: min(calc((100cqh - 2 * var(--m)) * 300 / 568), calc(100cqw - 2 * var(--m)), 330px);
     --u: calc(var(--ph-w) / 300);
-    position: absolute; left: 50%; top: 50%; width: var(--ph-w); height: calc(568 * var(--u)); transform: translate(-50%, -50%);
+    position: absolute; left: calc(50% - var(--ph-w) / 2); top: calc(50% - 284 * var(--u)); width: var(--ph-w); height: calc(568 * var(--u));
     padding: calc(7 * var(--u)); border-radius: calc(46 * var(--u)); background: #08070b;
     box-shadow: 0 0 0 1px #2a3344, 0 30px 80px -24px rgba(0, 0, 0, .9); }
   .device__screen { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: calc(39 * var(--u));
@@ -337,6 +337,8 @@ html[data-ground="sky"] { --ground-bg: #0e131c; --ground-surface: #171e2b; --gro
     font: italic 800 calc(7.2 * var(--u)) / 1 var(--font-display); font-stretch: 85%; text-transform: uppercase; }
   .ph-sw > * { display: grid; place-items: center; height: calc(17 * var(--u)); padding: 0 calc(4 * var(--u)); border-radius: calc(4 * var(--u)); color: #c9d1dd; font-weight: 800; }
   .ph-sw > b { background: #00d2ff; color: #0b0f17; }
+  /* whole-pixel gaps and height: at 2.6px the browser drew 2 above the blue button and 3 below */
+  @supports (width: round(1.5px, 1px)) { .ph-sw { padding: round(calc(2 * var(--u)), 1px); } .ph-sw > * { height: round(calc(17 * var(--u)), 1px); } }
   /* 2. the greeting band under the floodlights: name, age group and points, the rank pill, the level bar */
   .ph-hey { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 calc(4 * var(--u)); margin-top: calc(18 * var(--u));
     font: 800 calc(19 * var(--u)) / 1.05 var(--font-display); font-stretch: 70%; text-transform: uppercase; text-shadow: 0 2px 10px rgba(0, 0, 0, .55); }
@@ -409,7 +411,7 @@ html[data-ground="sky"] { --ground-bg: #0e131c; --ground-surface: #171e2b; --gro
   .ph-nav > .ph-rec svg { color: #00d2ff; filter: drop-shadow(0 0 2px rgba(0, 170, 255, .75)) drop-shadow(0 0 5px rgba(0, 150, 255, .35)); }
   .ph-homebar { position: absolute; left: 50%; bottom: calc(5 * var(--u)); width: calc(96 * var(--u)); height: calc(3.5 * var(--u)); margin-left: calc(-48 * var(--u)); border-radius: 99px; background: #fff; }
   /* from 1024 the phone sits right of centre, the coach's verdict card left of it */
-  @media (min-width: 1024px) { .fb-key .device { left: 58%; } }
+  @media (min-width: 1024px) { .fb-key .device { left: calc(58% - var(--ph-w) / 2); } }
   /* the coach's verdict card: the sheet's round "Verified by coach" star seal (122 x 120 px crop, shown at 56 x 55),
      centred on the stage's height so it never runs past its foot */
   .fb-verified { position: absolute; z-index: 2; left: calc(58% - 470px); top: 50%; transform: translateY(-50%); width: 300px; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 6px 14px;
@@ -425,7 +427,7 @@ html[data-ground="sky"] { --ground-bg: #0e131c; --ground-surface: #171e2b; --gro
      from its foot, cut by the stage's lower edge through the challenge tiles under a fade (layout-v4 section 3, a
      bleed): the greeting, the featured card and its button stay whole above the fade */
   @media (max-width: 639px) {
-    .fb-key .device { --m: 16px; --ph-w: min(calc(100cqw - 2 * var(--m)), 290px, calc((100cqh - 98px) * 1.1)); top: 18px; transform: translateX(-50%); }
+    .fb-key .device { --m: 16px; --ph-w: min(calc(100cqw - 2 * var(--m)), 290px, calc((100cqh - 98px) * 1.1)); top: 18px; }
     .fb-key::after { content: ""; position: absolute; inset: auto 0 0; height: 72px; background: linear-gradient(rgba(11, 15, 23, 0), #0b0f17 92%); pointer-events: none; }
   }
 
@@ -980,5 +982,12 @@ html[data-ground="sky"] { --ground-bg: #0e131c; --ground-surface: #171e2b; --gro
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script>
+/* the phone picture's Players | Coaches switch in whole screen pixels, so the gap round the blue button is the same on every side at any zoom */
+{ const s = document.querySelector('.ph-sw'), d = s?.closest('.device');
+  const fit = () => { const k = devicePixelRatio || 1, u = d.offsetWidth / 300, px = v => Math.max(1, Math.round(v * k)) / k + 'px';
+    s.style.borderWidth = Math.max(1, Math.floor(k)) / k + 'px'; s.style.padding = px(2 * u); for (const e of s.children) e.style.height = px(17 * u); };
+  if (d) { fit(); addEventListener('load', fit); addEventListener('resize', fit); } }
+</script>
 </body>
 </html>
