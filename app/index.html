@@ -1031,15 +1031,15 @@ p.repd{margin:0}
   </defs>
 </svg>
 
-<div class="intro" id="intro"><video src="app-img/intro.mp4" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video><img src="app-img/intro-end.webp" width="1440" height="2560" alt=""></div>
+<div class="intro" id="intro"><video src="app-img/intro-full.mp4" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video><img src="app-img/intro-end.webp" width="1440" height="2560" alt=""></div>
 <script>
 { const n=document.getElementById("intro"), v=n.querySelector("video"); let t;
   const end=()=>{ clearTimeout(t); if(n.classList.contains("out")) return; document.documentElement.classList.remove("boot"); n.classList.add("out"); removeEventListener("keydown",key); setTimeout(()=>n.remove(),380); };
   const key=e=>{ if(["Escape","Enter"," "].includes(e.key)) end(); };   // tap anywhere, or press a key, to skip
   if(location.hash || matchMedia("(prefers-reduced-motion:reduce)").matches){ document.documentElement.classList.remove("boot"); n.remove(); }
   else { t=setTimeout(end,2000);   // a slow connection never holds anyone up
-    v.addEventListener("playing",()=>{ clearTimeout(t); t=setTimeout(end,3200); (v.requestVideoFrameCallback?f=>v.requestVideoFrameCallback(f):f=>setTimeout(f,60))(()=>n.classList.add("go")); setTimeout(()=>n.classList.add("navy","sharp"),2600);
-      const tick=()=>{ if(!n.isConnected) return; if(v.currentTime>.75) n.classList.add("navy"); if(v.currentTime>1.98) n.classList.add("sharp"); else requestAnimationFrame(tick); }; tick(); },{once:true});
+    v.addEventListener("playing",()=>{ clearTimeout(t); t=setTimeout(end,4000); (v.requestVideoFrameCallback?f=>v.requestVideoFrameCallback(f):f=>setTimeout(f,60))(()=>n.classList.add("go")); setTimeout(()=>n.classList.add("navy","sharp"),3200);
+      const tick=()=>{ if(!n.isConnected) return; if(v.currentTime>.75) n.classList.add("navy"); if(v.currentTime>2.74) n.classList.add("sharp"); else requestAnimationFrame(tick); }; tick(); },{once:true});
     v.addEventListener("ended",end); v.addEventListener("error",end); n.addEventListener("click",end); addEventListener("keydown",key); v.play()?.catch(end); } }
 </script>
 <div class="atmo" aria-hidden="true"></div>
