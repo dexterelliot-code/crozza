@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://dexterelliot-code.github.io/crozza/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Crozza app's Home screen on a phone over a floodlit stadium, beside the headline Football challenge app for young players">
+<meta property="og:image:alt" content="The Crozza app's Home screen on a phone over a floodlit stadium, beside the headline One take. Prove it.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dexterelliot-code.github.io/crozza/share.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -52,6 +52,11 @@
 }
 /* the ground behind the step fragments: the sheet's navy steps (brand-sheet.png 05), never a light slab */
 html[data-ground="sky"] { --ground-bg: #0e131c; --ground-surface: #171e2b; --ground-ink: #ffffff; --ground-muted: #9aa8c3; --ground-accent: #00d2ff; }
+  /* the slogan is short, so it runs bigger than the old headline: two lines on a phone, one on a computer */
+  .hero--product .hero__head #hero-h#hero-h { font-size: clamp(50px, 15.5vw, 92px); font-stretch: 85%; line-height: .94; }
+  #hero-h > span { display: block; }
+  @media (min-width: 1024px) { .hero--product .hero__head #hero-h#hero-h { font-size: clamp(56px, 5.6vw, 84px); } #hero-h > span { display: inline; } }
+  img[data-lg] { transform: scale(1.19); }
 </style>
 <link rel="stylesheet" href="assets/ui/base.css">
 <link rel="stylesheet" href="assets/ui/window/fragment.css">
@@ -578,7 +583,7 @@ html[data-ground="sky"] { --ground-bg: #0e131c; --ground-surface: #171e2b; --gro
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo cz-mark" href="#top" aria-label="Crozza home"><span class="cz-mark__emblem"><img src="assets/img/crozza-c.svg" width="55" height="61" alt=""></span>Crozza</a>
+    <a class="nav__logo cz-mark" href="#top" aria-label="Crozza home"><span class="cz-mark__emblem"><img src="assets/img/crozza-logo.webp" width="57" height="61" data-lg alt=""></span>Crozza</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#challenges">Challenges</a></div>
       <div class="nav__item"><a class="nav__link" href="#review">Coaches</a></div>
@@ -599,8 +604,8 @@ html[data-ground="sky"] { --ground-bg: #0e131c; --ground-surface: #171e2b; --gro
     <div class="wrap"><div class="hero-text hero__in">
       <div class="hero__head">
         <div>
-          <h1 id="hero-h">Football challenge app for young players</h1>
-          <p class="hero__lead">Film the challenge and post it. A verified coach can verify the clip, and verified clips score points on your club’s rankings.<span class="hero__rule">1 take only · no cuts</span></p>
+          <h1 id="hero-h"><span>One take.</span> <span>Prove it.</span></h1>
+          <p class="hero__lead">Film the challenge and post it. A verified coach can verify the clip, and verified clips score points on your club’s rankings.<span class="hero__rule">The football challenge app for young players</span></p>
         </div>
         <div class="btn-row"><a class="btn btn--primary" href="#waitlist">Join the waitlist<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#challenges">See the challenges</a></div>
       </div>
@@ -610,7 +615,7 @@ html[data-ground="sky"] { --ground-bg: #0e131c; --ground-surface: #171e2b; --gro
             <div class="device__screen">
               <div class="ph-status"><span>9:41</span><span class="ph-island"></span><span class="ph-sys"><svg viewBox="0 0 18 12"><path d="M1 11h2.4V8H1zM5.2 11h2.4V6H5.2zM9.4 11h2.4V3.6H9.4zM13.6 11H16V1h-2.4z"/></svg><span class="ph-batt"></span></span></div>
               <div class="ph-scroll">
-                <div class="ph-top"><span class="ph-av">TJ<i></i></span><img class="ph-emblem" src="assets/img/crozza-c.svg" width="55" height="61" alt=""><span class="ph-sw"><b>Players</b><span>Coaches</span></span></div>
+                <div class="ph-top"><span class="ph-av">TJ<i></i></span><img class="ph-emblem" src="assets/img/crozza-logo.webp" width="57" height="61" data-lg alt=""><span class="ph-sw"><b>Players</b><span>Coaches</span></span></div>
                 <div class="ph-hey"><span>Hey Tyler!</span><i>·</i><span>U14</span><i>·</i><b>460 pts</b></div>
                 <div class="ph-lvl"><span class="ph-rank"><svg viewBox="0 0 24 24"><path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H4.5c0 2.6 1.4 4.3 3.6 4.7M16.5 6h3c0 2.6-1.4 4.3-3.6 4.7M12 13.5v3.5M8.5 20.5h7M9.8 17h4.4v3.5H9.8z"/></svg>Rank #12 in club</span><span class="ph-next"><b>40 pts</b> to next level</span></div>
                 <div class="ph-bar"><i></i></div>
@@ -900,7 +905,7 @@ html[data-ground="sky"] { --ground-bg: #0e131c; --ground-surface: #171e2b; --gro
           <div class="faq__item"><h3>Who can see my child’s challenge videos?</h3><p>Their coaches and their club. A clip goes public only after a parent or guardian approves it.</p></div>
           <div class="faq__item"><h3>Do I need a coach to post?</h3><p>No. You need a verified coach only for points and rankings.</p></div>
           <div class="faq__item"><h3>Does a club need to sign up to the app?</h3><p>No. Players can post without a club. To be ranked with teammates, a verified coach sets up the club on Crozza and invites players with a club code.</p></div>
-          <div class="faq__item"><h3>Can I post a video I filmed before?</h3><p>Yes, from your phone’s camera roll, if it keeps the rule: <span class="nb">1 take only · no cuts</span>.</p></div>
+          <div class="faq__item"><h3>Can I post a video I filmed before?</h3><p>Yes, to show your club, but it scores 0. Only clips filmed live in the app can earn points, so nobody can win with one that’s been edited, flipped or made with AI.</p></div>
           <div class="faq__item"><h3>Can a coach verify their own child’s video?</h3><p>No. The app blocks a coach from verifying a family member’s clip.</p></div>
         </div>
       </div>
@@ -920,7 +925,7 @@ html[data-ground="sky"] { --ground-bg: #0e131c; --ground-surface: #171e2b; --gro
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <a class="nav__logo cz-mark" href="#top" aria-label="Crozza home"><span class="cz-mark__emblem"><img src="assets/img/crozza-c.svg" width="55" height="61" alt="" loading="lazy"></span>Crozza</a>
+          <a class="nav__logo cz-mark" href="#top" aria-label="Crozza home"><span class="cz-mark__emblem"><img src="assets/img/crozza-logo.webp" width="57" height="61" data-lg alt="" loading="lazy"></span>Crozza</a>
           <p class="footer__lede">Football challenges, filmed by players; verified clips score points.</p>
         </div>
         <div class="span-2 footer__col"><h3>App</h3><ul><li><a href="#challenges">Challenges</a></li><li><a href="#how">Steps</a></li></ul></div>
