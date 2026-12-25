@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 32" width="96" height="64" role="img" aria-label="Goal">
+<defs><clipPath id="ig-net"><path d="M8 7h32v19H8z"/></clipPath></defs>
+<g clip-path="url(#ig-net)" stroke="#FFFFFF" stroke-width=".45" opacity=".45" fill="none"><path d="M-30 4l24 24M-6 4l-24 24M-26 4l24 24M-2 4l-24 24M-22 4l24 24M2 4l-24 24M-18 4l24 24M6 4l-24 24M-14 4l24 24M10 4l-24 24M-10 4l24 24M14 4l-24 24M-6 4l24 24M18 4l-24 24M-2 4l24 24M22 4l-24 24M2 4l24 24M26 4l-24 24M6 4l24 24M30 4l-24 24M10 4l24 24M34 4l-24 24M14 4l24 24M38 4l-24 24M18 4l24 24M42 4l-24 24M22 4l24 24M46 4l-24 24M26 4l24 24M50 4l-24 24M30 4l24 24M54 4l-24 24M34 4l24 24M58 4l-24 24M38 4l24 24M62 4l-24 24M42 4l24 24M66 4l-24 24M46 4l24 24M70 4l-24 24M50 4l24 24M74 4l-24 24M54 4l24 24M78 4l-24 24M58 4l24 24M82 4l-24 24M62 4l24 24M86 4l-24 24M66 4l24 24M90 4l-24 24M70 4l24 24M94 4l-24 24M74 4l24 24M98 4l-24 24M78 4l24 24M102 4l-24 24"/></g>
+<g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 30V3h42v27" stroke-width="1.6"/>
+<path d="M3 3l5 4h32l5-4M8 7q-1 10 0 19M40 7q1 10 0 19M3 30l5-4h32l5 4" stroke-width="1.1" opacity=".75"/>
+</g>
+</svg>

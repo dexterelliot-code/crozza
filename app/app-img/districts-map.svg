@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 1030 1180" width="515" height="590" role="img" aria-labelledby="dm-title">
+  <title id="dm-title">Postcode districts E9, E8, N16, E5, E2, E3, N1 and E17</title>
+  <!-- Simplified outlines of eight East and North-East London postcode districts, north up, 100 units = 1 km.
+       No fills: the app colours each district (you = blue, others = red, unclaimed = grey).
+       Each district is <path id="d-XX" class="district" data-district="XX">; set fill and stroke from CSS. -->
+  <g id="context" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path id="victoria-park" d="M549 814 L551 781 L586 747 L634 734 L690 745 L710 765 L658 790 L617 801 Z" stroke="#7fae8a" stroke-opacity=".5" stroke-width="2" stroke-dasharray="2 5"/>
+    <path id="river-lea" d="M492 0 L506 100 L464 211 L437 322 L499 411 L589 467 L624 523 L665 600 L700 667 L721 745 L748 823 L804 934 L825 1056" stroke="#5fa8d3" stroke-opacity=".45" stroke-width="4"/>
+    <path id="regents-canal" d="M14 823 L118 812 L194 817 L270 801 L336 787 L395 784 L437 801 L485 806 L547 823 L582 878 L596 967 L617 1045 L631 1079" stroke="#5fa8d3" stroke-opacity=".4" stroke-width="2.5"/>
+    <path id="a10" d="M322 1001 L326 923 L333 878 L336 787 L345 689 L345 617 L348 567 L350 500 L367 389 L381 245 L388 78" stroke="#c9d2de" stroke-opacity=".3" stroke-width="3" stroke-dasharray="10 6"/>
+  </g>
+  <g id="districts" fill="none" stroke="#9aa6b8" stroke-width="2" stroke-linejoin="round">
+    <path id="d-N16" class="district" data-district="N16" aria-label="N16 Stoke Newington" d="M345 617 L201 589 L166 489 L222 389 L319 311 L437 322 L423 445 L409 545 L374 562 Z"/>
+    <path id="d-E5" class="district" data-district="E5" aria-label="E5 Clapton" d="M437 322 L499 411 L589 467 L624 523 L665 600 L561 623 L485 645 L457 578 L409 545 L423 445 Z"/>
+    <path id="d-E17" class="district" data-district="E17" aria-label="E17 Walthamstow" d="M437 322 L464 211 L520 100 L658 22 L839 11 L949 111 L915 256 L783 334 L651 367 L499 411 Z"/>
+    <path id="d-E8" class="district" data-district="E8" aria-label="E8 Hackney Central, Dalston" d="M345 617 L374 562 L409 545 L457 578 L485 645 L492 734 L485 806 L437 801 L395 784 L336 787 L345 689 Z"/>
+    <path id="d-E9" class="district" data-district="E9" aria-label="E9 Hackney, Homerton" d="M485 645 L561 623 L665 600 L700 667 L721 745 L703 773 L631 806 L547 823 L485 806 L492 734 Z"/>
+    <path id="d-N1" class="district" data-district="N1" aria-label="N1 Islington, Hoxton" d="M345 617 L345 689 L336 787 L333 878 L326 923 L208 901 L104 878 L14 845 L21 723 L104 656 L201 589 Z"/>
+    <path id="d-E2" class="district" data-district="E2" aria-label="E2 Bethnal Green" d="M336 787 L395 784 L437 801 L485 806 L547 823 L582 878 L596 967 L485 956 L395 945 L326 923 L333 878 Z"/>
+    <path id="d-E3" class="district" data-district="E3" aria-label="E3 Bow" d="M547 823 L631 806 L703 773 L721 745 L748 823 L804 934 L825 1056 L721 1079 L617 1045 L596 967 L582 878 Z"/>
+  </g>
+  <g id="labels" fill="#ffffff" font-family="Archivo, system-ui, sans-serif" font-weight="800" font-style="italic" font-size="34" text-anchor="middle" pointer-events="none">
+    <text x="310" y="476" data-district="N16">N16</text>
+    <text x="510" y="528" data-district="E5">E5</text>
+    <text x="688" y="213" data-district="E17">E17</text>
+    <text x="419" y="697" data-district="E8">E8</text>
+    <text x="590" y="715" data-district="E9">E9</text>
+    <text x="227" y="770" data-district="N1">N1</text>
+    <text x="455" y="899" data-district="E2">E2</text>
+    <text x="686" y="944" data-district="E3">E3</text>
+  </g>
+  <g id="context-labels" fill="#9aa6b8" fill-opacity=".8" font-family="Archivo, system-ui, sans-serif" font-size="17" pointer-events="none">
+    <text x="463" y="145" transform="rotate(-85 463 145)" text-anchor="middle">River Lea</text>
+    <text x="638" y="778" text-anchor="middle" font-size="13">Victoria Park</text>
+    <text x="366" y="189" text-anchor="end">A10</text>
+    <text x="90" y="843" text-anchor="middle" font-size="15">Regent&#8217;s Canal</text>
+  </g>
+  <g id="north-arrow" transform="translate(30 30)" fill="#c9d2de">
+    <path d="M0 -26 L12 12 L0 4 L-12 12 Z"/>
+    <text x="0" y="40" font-family="Archivo, system-ui, sans-serif" font-weight="700" font-size="22" text-anchor="middle">N</text>
+  </g>
+  <g id="scale-bar" transform="translate(0 1110)" fill="none" stroke="#c9d2de" stroke-width="3">
+    <path d="M0 -10 V0 H100 V-10"/>
+    <path d="M50 0 V-6" stroke-width="2"/>
+    <text x="50" y="-18" fill="#c9d2de" stroke="none" font-family="Archivo, system-ui, sans-serif" font-size="18" text-anchor="middle">1 km</text>
+  </g>
+</svg>

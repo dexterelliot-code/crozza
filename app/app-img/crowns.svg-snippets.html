@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podium crowns</title>
+<style>
+  :root { --navy: #0B0F17; --ink: #ffffff; --muted: #9aa6b8; }
+  body { margin: 0; padding: 24px 16px; background: var(--navy); color: var(--ink); font: 400 15px/1.5 system-ui, sans-serif; }
+  .row { display: flex; gap: 40px; align-items: flex-end; flex-wrap: wrap; }
+  figure { margin: 0; text-align: center; }
+  figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<!-- Copy one <svg> per podium slot. Gradient, filter and gem ids are unique per crown (crown-gold-*, crown-silver-*, crown-bronze-*),
+     so all three can sit in one document. Each crown is 40x32 CSS px; the 80x64 viewBox keeps it crisp at 2x.
+     The second row is a 4x preview only (ids prefixed preview-), not for copying. -->
+<div class="row">
+<figure>
+<!-- Gold crown, 1st place: about 40px wide on the podium -->
+<svg class="crown crown--gold" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 64" width="40" height="32" role="img" aria-label="Gold crown, 1st place">
+  <defs>
+    <linearGradient id="crown-gold-metal" x1="0" y1="0" x2=".35" y2="1">
+      <stop offset="0" stop-color="#f6d36b"/><stop offset=".42" stop-color="#ecc04f"/><stop offset=".58" stop-color="#cf9f22"/><stop offset="1" stop-color="#b8860b"/>
+    </linearGradient>
+    <linearGradient id="crown-gold-band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ecc04f"/><stop offset=".5" stop-color="#b8860b"/><stop offset="1" stop-color="#cf9f22"/>
+    </linearGradient>
+    <radialGradient id="crown-gold-ball" cx=".38" cy=".35" r=".7">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#f6d36b"/><stop offset="1" stop-color="#b8860b"/>
+    </radialGradient>
+    <radialGradient id="crown-gold-gem" cx=".4" cy=".35" r=".75">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".45"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".35"/>
+    </radialGradient>
+    <filter id="crown-gold-shadow" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="1.8"/></filter>
+  </defs>
+  <ellipse cx="40" cy="56.5" rx="27" ry="3.6" fill="#000" opacity=".5" filter="url(#crown-gold-shadow)"/>
+  <path d="M13 40 L11 15 L22 29 L27 19.5 L35 28 L40 8.5 L45 28 L53 19.5 L58 29 L69 15 L67 40 Z" fill="url(#crown-gold-metal)" stroke="#4a3203" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M13.2 19.5 L22 31 L27 23 L35 31 L40 13" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 13 L45 31 L53 23 L58 31 L66.8 19.5" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="11" cy="15" r="3" fill="url(#crown-gold-ball)" stroke="#4a3203" stroke-width="1"/><circle cx="9.95" cy="13.95" r="0.96" fill="#fff" opacity=".7"/><circle cx="27" cy="19.5" r="2.6" fill="url(#crown-gold-ball)" stroke="#4a3203" stroke-width="1"/><circle cx="26.09" cy="18.59" r="0.83" fill="#fff" opacity=".7"/><circle cx="40" cy="8.5" r="3.3" fill="url(#crown-gold-ball)" stroke="#4a3203" stroke-width="1"/><circle cx="38.84" cy="7.35" r="1.06" fill="#fff" opacity=".7"/><circle cx="53" cy="19.5" r="2.6" fill="url(#crown-gold-ball)" stroke="#4a3203" stroke-width="1"/><circle cx="52.09" cy="18.59" r="0.83" fill="#fff" opacity=".7"/><circle cx="69" cy="15" r="3" fill="url(#crown-gold-ball)" stroke="#4a3203" stroke-width="1"/><circle cx="67.95" cy="13.95" r="0.96" fill="#fff" opacity=".7"/>
+  <rect x="11.5" y="38.5" width="57" height="11" rx="2.2" fill="url(#crown-gold-band)" stroke="#4a3203" stroke-width="1.2"/>
+  <path d="M13.5 40.6 H66.5" stroke="#fff" stroke-opacity=".55" stroke-width=".9" stroke-linecap="round"/>
+  <ellipse cx="26" cy="44" rx="2.7" ry="2.7" fill="#2f8fe0" stroke="#1b1206" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="26" cy="44" rx="2.7" ry="2.7" fill="url(#crown-gold-gem)"/><ellipse cx="25.05" cy="42.92" rx="0.94" ry="0.68" fill="#fff" opacity=".75"/><ellipse cx="40" cy="44" rx="4.2" ry="3.4" fill="#e2263f" stroke="#1b1206" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="40" cy="44" rx="4.2" ry="3.4" fill="url(#crown-gold-gem)"/><ellipse cx="38.53" cy="42.64" rx="1.47" ry="0.85" fill="#fff" opacity=".75"/><ellipse cx="54" cy="44" rx="2.7" ry="2.7" fill="#2f8fe0" stroke="#1b1206" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="54" cy="44" rx="2.7" ry="2.7" fill="url(#crown-gold-gem)"/><ellipse cx="53.05" cy="42.92" rx="0.94" ry="0.68" fill="#fff" opacity=".75"/>
+</svg>
+<figcaption>Gold</figcaption>
+</figure>
+<figure>
+<!-- Silver crown, 2nd place: about 40px wide on the podium -->
+<svg class="crown crown--silver" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 64" width="40" height="32" role="img" aria-label="Silver crown, 2nd place">
+  <defs>
+    <linearGradient id="crown-silver-metal" x1="0" y1="0" x2=".35" y2="1">
+      <stop offset="0" stop-color="#e6ebf2"/><stop offset=".42" stop-color="#d3dae4"/><stop offset=".58" stop-color="#a9b3c2"/><stop offset="1" stop-color="#8a95a6"/>
+    </linearGradient>
+    <linearGradient id="crown-silver-band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d3dae4"/><stop offset=".5" stop-color="#8a95a6"/><stop offset="1" stop-color="#a9b3c2"/>
+    </linearGradient>
+    <radialGradient id="crown-silver-ball" cx=".38" cy=".35" r=".7">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#e6ebf2"/><stop offset="1" stop-color="#8a95a6"/>
+    </radialGradient>
+    <radialGradient id="crown-silver-gem" cx=".4" cy=".35" r=".75">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".45"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".35"/>
+    </radialGradient>
+    <filter id="crown-silver-shadow" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="1.8"/></filter>
+  </defs>
+  <ellipse cx="40" cy="56.5" rx="27" ry="3.6" fill="#000" opacity=".5" filter="url(#crown-silver-shadow)"/>
+  <path d="M13 40 L11 15 L22 29 L27 19.5 L35 28 L40 8.5 L45 28 L53 19.5 L58 29 L69 15 L67 40 Z" fill="url(#crown-silver-metal)" stroke="#2c333d" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M13.2 19.5 L22 31 L27 23 L35 31 L40 13" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 13 L45 31 L53 23 L58 31 L66.8 19.5" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="11" cy="15" r="3" fill="url(#crown-silver-ball)" stroke="#2c333d" stroke-width="1"/><circle cx="9.95" cy="13.95" r="0.96" fill="#fff" opacity=".7"/><circle cx="27" cy="19.5" r="2.6" fill="url(#crown-silver-ball)" stroke="#2c333d" stroke-width="1"/><circle cx="26.09" cy="18.59" r="0.83" fill="#fff" opacity=".7"/><circle cx="40" cy="8.5" r="3.3" fill="url(#crown-silver-ball)" stroke="#2c333d" stroke-width="1"/><circle cx="38.84" cy="7.35" r="1.06" fill="#fff" opacity=".7"/><circle cx="53" cy="19.5" r="2.6" fill="url(#crown-silver-ball)" stroke="#2c333d" stroke-width="1"/><circle cx="52.09" cy="18.59" r="0.83" fill="#fff" opacity=".7"/><circle cx="69" cy="15" r="3" fill="url(#crown-silver-ball)" stroke="#2c333d" stroke-width="1"/><circle cx="67.95" cy="13.95" r="0.96" fill="#fff" opacity=".7"/>
+  <rect x="11.5" y="38.5" width="57" height="11" rx="2.2" fill="url(#crown-silver-band)" stroke="#2c333d" stroke-width="1.2"/>
+  <path d="M13.5 40.6 H66.5" stroke="#fff" stroke-opacity=".55" stroke-width=".9" stroke-linecap="round"/>
+  <ellipse cx="26" cy="44" rx="2.7" ry="2.7" fill="#1f9fe0" stroke="#1b1206" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="26" cy="44" rx="2.7" ry="2.7" fill="url(#crown-silver-gem)"/><ellipse cx="25.05" cy="42.92" rx="0.94" ry="0.68" fill="#fff" opacity=".75"/><ellipse cx="40" cy="44" rx="4.2" ry="3.4" fill="#1f9fe0" stroke="#1b1206" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="40" cy="44" rx="4.2" ry="3.4" fill="url(#crown-silver-gem)"/><ellipse cx="38.53" cy="42.64" rx="1.47" ry="0.85" fill="#fff" opacity=".75"/><ellipse cx="54" cy="44" rx="2.7" ry="2.7" fill="#1f9fe0" stroke="#1b1206" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="54" cy="44" rx="2.7" ry="2.7" fill="url(#crown-silver-gem)"/><ellipse cx="53.05" cy="42.92" rx="0.94" ry="0.68" fill="#fff" opacity=".75"/>
+</svg>
+<figcaption>Silver</figcaption>
+</figure>
+<figure>
+<!-- Bronze crown, 3rd place: about 40px wide on the podium -->
+<svg class="crown crown--bronze" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 64" width="40" height="32" role="img" aria-label="Bronze crown, 3rd place">
+  <defs>
+    <linearGradient id="crown-bronze-metal" x1="0" y1="0" x2=".35" y2="1">
+      <stop offset="0" stop-color="#e0a173"/><stop offset=".42" stop-color="#cf8a58"/><stop offset=".58" stop-color="#a8673a"/><stop offset="1" stop-color="#8a4b24"/>
+    </linearGradient>
+    <linearGradient id="crown-bronze-band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cf8a58"/><stop offset=".5" stop-color="#8a4b24"/><stop offset="1" stop-color="#a8673a"/>
+    </linearGradient>
+    <radialGradient id="crown-bronze-ball" cx=".38" cy=".35" r=".7">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#e0a173"/><stop offset="1" stop-color="#8a4b24"/>
+    </radialGradient>
+    <radialGradient id="crown-bronze-gem" cx=".4" cy=".35" r=".75">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".45"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".35"/>
+    </radialGradient>
+    <filter id="crown-bronze-shadow" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="1.8"/></filter>
+  </defs>
+  <ellipse cx="40" cy="56.5" rx="27" ry="3.6" fill="#000" opacity=".5" filter="url(#crown-bronze-shadow)"/>
+  <path d="M13 40 L11 15 L22 29 L27 19.5 L35 28 L40 8.5 L45 28 L53 19.5 L58 29 L69 15 L67 40 Z" fill="url(#crown-bronze-metal)" stroke="#3a1c08" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M13.2 19.5 L22 31 L27 23 L35 31 L40 13" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 13 L45 31 L53 23 L58 31 L66.8 19.5" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="11" cy="15" r="3" fill="url(#crown-bronze-ball)" stroke="#3a1c08" stroke-width="1"/><circle cx="9.95" cy="13.95" r="0.96" fill="#fff" opacity=".7"/><circle cx="27" cy="19.5" r="2.6" fill="url(#crown-bronze-ball)" stroke="#3a1c08" stroke-width="1"/><circle cx="26.09" cy="18.59" r="0.83" fill="#fff" opacity=".7"/><circle cx="40" cy="8.5" r="3.3" fill="url(#crown-bronze-ball)" stroke="#3a1c08" stroke-width="1"/><circle cx="38.84" cy="7.35" r="1.06" fill="#fff" opacity=".7"/><circle cx="53" cy="19.5" r="2.6" fill="url(#crown-bronze-ball)" stroke="#3a1c08" stroke-width="1"/><circle cx="52.09" cy="18.59" r="0.83" fill="#fff" opacity=".7"/><circle cx="69" cy="15" r="3" fill="url(#crown-bronze-ball)" stroke="#3a1c08" stroke-width="1"/><circle cx="67.95" cy="13.95" r="0.96" fill="#fff" opacity=".7"/>
+  <rect x="11.5" y="38.5" width="57" height="11" rx="2.2" fill="url(#crown-bronze-band)" stroke="#3a1c08" stroke-width="1.2"/>
+  <path d="M13.5 40.6 H66.5" stroke="#fff" stroke-opacity=".55" stroke-width=".9" stroke-linecap="round"/>
+  <ellipse cx="26" cy="44" rx="2.7" ry="2.7" fill="#d8283f" stroke="#1b1206" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="26" cy="44" rx="2.7" ry="2.7" fill="url(#crown-bronze-gem)"/><ellipse cx="25.05" cy="42.92" rx="0.94" ry="0.68" fill="#fff" opacity=".75"/><ellipse cx="40" cy="44" rx="4.2" ry="3.4" fill="#d8283f" stroke="#1b1206" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="40" cy="44" rx="4.2" ry="3.4" fill="url(#crown-bronze-gem)"/><ellipse cx="38.53" cy="42.64" rx="1.47" ry="0.85" fill="#fff" opacity=".75"/><ellipse cx="54" cy="44" rx="2.7" ry="2.7" fill="#d8283f" stroke="#1b1206" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="54" cy="44" rx="2.7" ry="2.7" fill="url(#crown-bronze-gem)"/><ellipse cx="53.05" cy="42.92" rx="0.94" ry="0.68" fill="#fff" opacity=".75"/>
+</svg>
+<figcaption>Bronze</figcaption>
+</figure>
+</div>
+<div class="row" style="margin-top:32px">
+<figure><svg class="crown crown--gold" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 64" width="160" height="128" aria-hidden="true">
+  <defs>
+    <linearGradient id="preview-crown-gold-metal" x1="0" y1="0" x2=".35" y2="1">
+      <stop offset="0" stop-color="#f6d36b"/><stop offset=".42" stop-color="#ecc04f"/><stop offset=".58" stop-color="#cf9f22"/><stop offset="1" stop-color="#b8860b"/>
+    </linearGradient>
+    <linearGradient id="preview-crown-gold-band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ecc04f"/><stop offset=".5" stop-color="#b8860b"/><stop offset="1" stop-color="#cf9f22"/>
+    </linearGradient>
+    <radialGradient id="preview-crown-gold-ball" cx=".38" cy=".35" r=".7">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#f6d36b"/><stop offset="1" stop-color="#b8860b"/>
+    </radialGradient>
+    <radialGradient id="preview-crown-gold-gem" cx=".4" cy=".35" r=".75">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".45"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".35"/>
+    </radialGradient>
+    <filter id="preview-crown-gold-shadow" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="1.8"/></filter>
+  </defs>
+  <ellipse cx="40" cy="56.5" rx="27" ry="3.6" fill="#000" opacity=".5" filter="url(#preview-crown-gold-shadow)"/>
+  <path d="M13 40 L11 15 L22 29 L27 19.5 L35 28 L40 8.5 L45 28 L53 19.5 L58 29 L69 15 L67 40 Z" fill="url(#preview-crown-gold-metal)" stroke="#4a3203" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M13.2 19.5 L22 31 L27 23 L35 31 L40 13" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 13 L45 31 L53 23 L58 31 L66.8 19.5" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="11" cy="15" r="3" fill="url(#preview-crown-gold-ball)" stroke="#4a3203" stroke-width="1"/><circle cx="9.95" cy="13.95" r="0.96" fill="#fff" opacity=".7"/><circle cx="27" cy="19.5" r="2.6" fill="url(#preview-crown-gold-ball)" stroke="#4a3203" stroke-width="1"/><circle cx="26.09" cy="18.59" r="0.83" fill="#fff" opacity=".7"/><circle cx="40" cy="8.5" r="3.3" fill="url(#preview-crown-gold-ball)" stroke="#4a3203" stroke-width="1"/><circle cx="38.84" cy="7.35" r="1.06" fill="#fff" opacity=".7"/><circle cx="53" cy="19.5" r="2.6" fill="url(#preview-crown-gold-ball)" stroke="#4a3203" stroke-width="1"/><circle cx="52.09" cy="18.59" r="0.83" fill="#fff" opacity=".7"/><circle cx="69" cy="15" r="3" fill="url(#preview-crown-gold-ball)" stroke="#4a3203" stroke-width="1"/><circle cx="67.95" cy="13.95" r="0.96" fill="#fff" opacity=".7"/>
+  <rect x="11.5" y="38.5" width="57" height="11" rx="2.2" fill="url(#preview-crown-gold-band)" stroke="#4a3203" stroke-width="1.2"/>
+  <path d="M13.5 40.6 H66.5" stroke="#fff" stroke-opacity=".55" stroke-width=".9" stroke-linecap="round"/>
+  <ellipse cx="26" cy="44" rx="2.7" ry="2.7" fill="#2f8fe0" stroke="#1b1206" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="26" cy="44" rx="2.7" ry="2.7" fill="url(#preview-crown-gold-gem)"/><ellipse cx="25.05" cy="42.92" rx="0.94" ry="0.68" fill="#fff" opacity=".75"/><ellipse cx="40" cy="44" rx="4.2" ry="3.4" fill="#e2263f" stroke="#1b1206" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="40" cy="44" rx="4.2" ry="3.4" fill="url(#preview-crown-gold-gem)"/><ellipse cx="38.53" cy="42.64" rx="1.47" ry="0.85" fill="#fff" opacity=".75"/><ellipse cx="54" cy="44" rx="2.7" ry="2.7" fill="#2f8fe0" stroke="#1b1206" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="54" cy="44" rx="2.7" ry="2.7" fill="url(#preview-crown-gold-gem)"/><ellipse cx="53.05" cy="42.92" rx="0.94" ry="0.68" fill="#fff" opacity=".75"/>
+</svg></figure>
+<figure><svg class="crown crown--silver" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 64" width="160" height="128" aria-hidden="true">
+  <defs>
+    <linearGradient id="preview-crown-silver-metal" x1="0" y1="0" x2=".35" y2="1">
+      <stop offset="0" stop-color="#e6ebf2"/><stop offset=".42" stop-color="#d3dae4"/><stop offset=".58" stop-color="#a9b3c2"/><stop offset="1" stop-color="#8a95a6"/>
+    </linearGradient>
+    <linearGradient id="preview-crown-silver-band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d3dae4"/><stop offset=".5" stop-color="#8a95a6"/><stop offset="1" stop-color="#a9b3c2"/>
+    </linearGradient>
+    <radialGradient id="preview-crown-silver-ball" cx=".38" cy=".35" r=".7">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#e6ebf2"/><stop offset="1" stop-color="#8a95a6"/>
+    </radialGradient>
+    <radialGradient id="preview-crown-silver-gem" cx=".4" cy=".35" r=".75">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".45"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".35"/>
+    </radialGradient>
+    <filter id="preview-crown-silver-shadow" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="1.8"/></filter>
+  </defs>
+  <ellipse cx="40" cy="56.5" rx="27" ry="3.6" fill="#000" opacity=".5" filter="url(#preview-crown-silver-shadow)"/>
+  <path d="M13 40 L11 15 L22 29 L27 19.5 L35 28 L40 8.5 L45 28 L53 19.5 L58 29 L69 15 L67 40 Z" fill="url(#preview-crown-silver-metal)" stroke="#2c333d" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M13.2 19.5 L22 31 L27 23 L35 31 L40 13" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 13 L45 31 L53 23 L58 31 L66.8 19.5" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="11" cy="15" r="3" fill="url(#preview-crown-silver-ball)" stroke="#2c333d" stroke-width="1"/><circle cx="9.95" cy="13.95" r="0.96" fill="#fff" opacity=".7"/><circle cx="27" cy="19.5" r="2.6" fill="url(#preview-crown-silver-ball)" stroke="#2c333d" stroke-width="1"/><circle cx="26.09" cy="18.59" r="0.83" fill="#fff" opacity=".7"/><circle cx="40" cy="8.5" r="3.3" fill="url(#preview-crown-silver-ball)" stroke="#2c333d" stroke-width="1"/><circle cx="38.84" cy="7.35" r="1.06" fill="#fff" opacity=".7"/><circle cx="53" cy="19.5" r="2.6" fill="url(#preview-crown-silver-ball)" stroke="#2c333d" stroke-width="1"/><circle cx="52.09" cy="18.59" r="0.83" fill="#fff" opacity=".7"/><circle cx="69" cy="15" r="3" fill="url(#preview-crown-silver-ball)" stroke="#2c333d" stroke-width="1"/><circle cx="67.95" cy="13.95" r="0.96" fill="#fff" opacity=".7"/>
+  <rect x="11.5" y="38.5" width="57" height="11" rx="2.2" fill="url(#preview-crown-silver-band)" stroke="#2c333d" stroke-width="1.2"/>
+  <path d="M13.5 40.6 H66.5" stroke="#fff" stroke-opacity=".55" stroke-width=".9" stroke-linecap="round"/>
+  <ellipse cx="26" cy="44" rx="2.7" ry="2.7" fill="#1f9fe0" stroke="#1b1206" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="26" cy="44" rx="2.7" ry="2.7" fill="url(#preview-crown-silver-gem)"/><ellipse cx="25.05" cy="42.92" rx="0.94" ry="0.68" fill="#fff" opacity=".75"/><ellipse cx="40" cy="44" rx="4.2" ry="3.4" fill="#1f9fe0" stroke="#1b1206" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="40" cy="44" rx="4.2" ry="3.4" fill="url(#preview-crown-silver-gem)"/><ellipse cx="38.53" cy="42.64" rx="1.47" ry="0.85" fill="#fff" opacity=".75"/><ellipse cx="54" cy="44" rx="2.7" ry="2.7" fill="#1f9fe0" stroke="#1b1206" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="54" cy="44" rx="2.7" ry="2.7" fill="url(#preview-crown-silver-gem)"/><ellipse cx="53.05" cy="42.92" rx="0.94" ry="0.68" fill="#fff" opacity=".75"/>
+</svg></figure>
+<figure><svg class="crown crown--bronze" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 64" width="160" height="128" aria-hidden="true">
+  <defs>
+    <linearGradient id="preview-crown-bronze-metal" x1="0" y1="0" x2=".35" y2="1">
+      <stop offset="0" stop-color="#e0a173"/><stop offset=".42" stop-color="#cf8a58"/><stop offset=".58" stop-color="#a8673a"/><stop offset="1" stop-color="#8a4b24"/>
+    </linearGradient>
+    <linearGradient id="preview-crown-bronze-band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cf8a58"/><stop offset=".5" stop-color="#8a4b24"/><stop offset="1" stop-color="#a8673a"/>
+    </linearGradient>
+    <radialGradient id="preview-crown-bronze-ball" cx=".38" cy=".35" r=".7">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#e0a173"/><stop offset="1" stop-color="#8a4b24"/>
+    </radialGradient>
+    <radialGradient id="preview-crown-bronze-gem" cx=".4" cy=".35" r=".75">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".45"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".35"/>
+    </radialGradient>
+    <filter id="preview-crown-bronze-shadow" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="1.8"/></filter>
+  </defs>
+  <ellipse cx="40" cy="56.5" rx="27" ry="3.6" fill="#000" opacity=".5" filter="url(#preview-crown-bronze-shadow)"/>
+  <path d="M13 40 L11 15 L22 29 L27 19.5 L35 28 L40 8.5 L45 28 L53 19.5 L58 29 L69 15 L67 40 Z" fill="url(#preview-crown-bronze-metal)" stroke="#3a1c08" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M13.2 19.5 L22 31 L27 23 L35 31 L40 13" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 13 L45 31 L53 23 L58 31 L66.8 19.5" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="11" cy="15" r="3" fill="url(#preview-crown-bronze-ball)" stroke="#3a1c08" stroke-width="1"/><circle cx="9.95" cy="13.95" r="0.96" fill="#fff" opacity=".7"/><circle cx="27" cy="19.5" r="2.6" fill="url(#preview-crown-bronze-ball)" stroke="#3a1c08" stroke-width="1"/><circle cx="26.09" cy="18.59" r="0.83" fill="#fff" opacity=".7"/><circle cx="40" cy="8.5" r="3.3" fill="url(#preview-crown-bronze-ball)" stroke="#3a1c08" stroke-width="1"/><circle cx="38.84" cy="7.35" r="1.06" fill="#fff" opacity=".7"/><circle cx="53" cy="19.5" r="2.6" fill="url(#preview-crown-bronze-ball)" stroke="#3a1c08" stroke-width="1"/><circle cx="52.09" cy="18.59" r="0.83" fill="#fff" opacity=".7"/><circle cx="69" cy="15" r="3" fill="url(#preview-crown-bronze-ball)" stroke="#3a1c08" stroke-width="1"/><circle cx="67.95" cy="13.95" r="0.96" fill="#fff" opacity=".7"/>
+  <rect x="11.5" y="38.5" width="57" height="11" rx="2.2" fill="url(#preview-crown-bronze-band)" stroke="#3a1c08" stroke-width="1.2"/>
+  <path d="M13.5 40.6 H66.5" stroke="#fff" stroke-opacity=".55" stroke-width=".9" stroke-linecap="round"/>
+  <ellipse cx="26" cy="44" rx="2.7" ry="2.7" fill="#d8283f" stroke="#1b1206" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="26" cy="44" rx="2.7" ry="2.7" fill="url(#preview-crown-bronze-gem)"/><ellipse cx="25.05" cy="42.92" rx="0.94" ry="0.68" fill="#fff" opacity=".75"/><ellipse cx="40" cy="44" rx="4.2" ry="3.4" fill="#d8283f" stroke="#1b1206" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="40" cy="44" rx="4.2" ry="3.4" fill="url(#preview-crown-bronze-gem)"/><ellipse cx="38.53" cy="42.64" rx="1.47" ry="0.85" fill="#fff" opacity=".75"/><ellipse cx="54" cy="44" rx="2.7" ry="2.7" fill="#d8283f" stroke="#1b1206" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="54" cy="44" rx="2.7" ry="2.7" fill="url(#preview-crown-bronze-gem)"/><ellipse cx="53.05" cy="42.92" rx="0.94" ry="0.68" fill="#fff" opacity=".75"/>
+</svg></figure>
+</div>
+</body>
+</html>
