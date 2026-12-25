@@ -1,5 +1,9 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#000;color:#fff}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<style>html.boot,html.boot body{background:#000!important}</style>
+<script>if(!location.hash&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("boot")</script>
 <title>Crozza</title>
 <meta name="claude:search" content="Crozza, a clickable prototype of a football challenge app for young players. Players film challenges such as crossbar, passing and sprints, coaches verify the clips, and verified clips earn points, badges, leaderboard places and a bronze, silver or gold player card. Dark night-pitch look with player and coach views.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -704,9 +708,10 @@ body.bare .top,body.bare .nav,body.bare .dk{display:none!important}
 .wkr{padding:12px;border:1px solid var(--line2);border-radius:10px}
 .su fieldset{border:0;margin:0;padding:0;min-width:0}.su-f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .upl-p{display:none}@media (pointer:coarse){.upl-p{display:grid;gap:8px}}
-.intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#000;cursor:pointer;touch-action:none;transition:opacity .35s ease,background-color .75s linear .75s}
-.intro.go{background:#08131c}
+.intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#000;cursor:pointer;touch-action:none;transition:opacity .35s ease,background-color .75s linear}
+.intro.navy{background:#08131c}
 .intro video,.intro img{grid-area:1/1;height:auto;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);aspect-ratio:9/16;display:block;transition:transform .35s ease;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
+.intro video{opacity:0}.intro.go video{opacity:1}
 .intro img{opacity:0;transition:opacity .25s ease,transform .35s ease}.intro.sharp img{opacity:1}
 @media (min-aspect-ratio:9/16){.intro video,.intro img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}
 .intro.out{opacity:0;pointer-events:none}.intro.out video,.intro.out img{transform:scale(1.08)}
@@ -1029,11 +1034,12 @@ p.repd{margin:0}
 <div class="intro" id="intro"><video src="app-img/intro.mp4" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video><img src="app-img/intro-end.webp" width="1440" height="2560" alt=""></div>
 <script>
 { const n=document.getElementById("intro"), v=n.querySelector("video"); let t;
-  const end=()=>{ clearTimeout(t); if(n.classList.contains("out")) return; n.classList.add("out"); removeEventListener("keydown",key); setTimeout(()=>n.remove(),380); };
+  const end=()=>{ clearTimeout(t); if(n.classList.contains("out")) return; document.documentElement.classList.remove("boot"); n.classList.add("out"); removeEventListener("keydown",key); setTimeout(()=>n.remove(),380); };
   const key=e=>{ if(["Escape","Enter"," "].includes(e.key)) end(); };   // tap anywhere, or press a key, to skip
-  if(location.hash || matchMedia("(prefers-reduced-motion:reduce)").matches) n.remove();
+  if(location.hash || matchMedia("(prefers-reduced-motion:reduce)").matches){ document.documentElement.classList.remove("boot"); n.remove(); }
   else { t=setTimeout(end,2000);   // a slow connection never holds anyone up
-    v.addEventListener("playing",()=>{ clearTimeout(t); t=setTimeout(end,3200); n.classList.add("go"); setTimeout(()=>n.classList.add("sharp"),1980); },{once:true});
+    v.addEventListener("playing",()=>{ clearTimeout(t); t=setTimeout(end,3200); (v.requestVideoFrameCallback?f=>v.requestVideoFrameCallback(f):f=>setTimeout(f,60))(()=>n.classList.add("go")); setTimeout(()=>n.classList.add("navy","sharp"),2600);
+      const tick=()=>{ if(!n.isConnected) return; if(v.currentTime>.75) n.classList.add("navy"); if(v.currentTime>1.98) n.classList.add("sharp"); else requestAnimationFrame(tick); }; tick(); },{once:true});
     v.addEventListener("ended",end); v.addEventListener("error",end); n.addEventListener("click",end); addEventListener("keydown",key); v.play()?.catch(end); } }
 </script>
 <div class="atmo" aria-hidden="true"></div>
